@@ -15,8 +15,6 @@ class AdminController extends Controller
 {
     public function dashboard(Request $request)
     {
-        $status = $request->query('status', 'semua');
-
         $totalPending   = Order::where('status', 'pending')->count();
         $totalProduksi  = Order::where('status', 'produksi')->count();
         $totalSiapKirim = Order::where('status', 'siap_kirim')->count();
@@ -27,7 +25,6 @@ class AdminController extends Controller
             'totalProduksi',
             'totalSiapKirim',
             'totalSelesai',
-            'orders'
         ));
     }
 
