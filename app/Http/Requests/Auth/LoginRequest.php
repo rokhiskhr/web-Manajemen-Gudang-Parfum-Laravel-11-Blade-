@@ -27,7 +27,8 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => ['required', 'string'],
+            'username' => ['required_without:email', 'string'],
+            'email' => ['required_without:username', 'string'],
             'password' => ['required', 'string'],
         ];
     }
@@ -41,10 +42,12 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt(
-            ['username' => $this->input('username'), 'password' => $this->input('password')],
-            $this->boolean('remember')
-        )) {
+        $identifier = $this->filled('username') ? 'username' : 'email';
+
+        if (! Auth::attempt([
+            $identifier => $this->input($identifier),
+            'password' => $this->input('password'),
+        ], $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -83,8 +86,12 @@ class LoginRequest extends FormRequest
      */
     public function throttleKey(): string
     {
+        $identifier = $this->filled('username')
+            ? $this->input('username')
+            : $this->input('email');
+
         return Str::transliterate(
-            Str::lower($this->string('username')).'|'.$this->ip()
+            Str::lower((string) $identifier).'|'.$this->ip()
         );
     }
 }

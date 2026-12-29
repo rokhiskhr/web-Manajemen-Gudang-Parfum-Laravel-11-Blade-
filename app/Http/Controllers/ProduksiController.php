@@ -52,7 +52,7 @@ class ProduksiController extends Controller
 
             foreach ($order->details as $detail) {
                 $master = $detail->produkMaster;
-                $varian = trim($master->varian); // Gunakan trim untuk hapus spasi tak terlihat
+                $varian = trim($master->varian_produk);
 
                 // 1. CARI BIBIT (Kategori Cair)
                 // Kita cari yang kategorinya 'cair' DAN namanya mengandung kata varian tersebut

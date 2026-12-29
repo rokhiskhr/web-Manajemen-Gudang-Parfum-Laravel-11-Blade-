@@ -18,8 +18,8 @@ return [
     | Authentication Guards
     |--------------------------------------------------------------------------
     |
-    | Guard "web" memakai session + provider "users" yang mengarah ke
-    | model App\Models\User (tabel master_users).
+    | Guard "web" memakai session + provider Eloquent App\Models\User
+    | yang menggunakan tabel master_users.
     |
     */
 
@@ -39,15 +39,8 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            // pakai model User yang sudah kamu ubah ke master_users
             'model' => App\Models\User::class,
         ],
-
-        // Contoh kalau mau pakai query builder langsung:
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'master_users',
-        // ],
     ],
 
     /*

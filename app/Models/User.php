@@ -2,21 +2,23 @@
 
 namespace App\Models;
 
+use Illuminate\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail as MustVerifyEmailContract;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmailContract
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, MustVerifyEmail, Notifiable;
 
-    // pakai tabel lama master_users
     protected $table = 'master_users';
+
     protected $primaryKey = 'id';
 
-    // karena id di master_users bertipe char(15) dan bukan auto_increment
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     public $timestamps = false;
@@ -27,11 +29,15 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'id',
         'nama',
         'username',
+        'email',
         'password',
         'level',
         'status',
+        'email_verified_at',
+        'remember_token',
     ];
 
     /**
@@ -51,8 +57,18 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            // kalau nanti ada kolom datetime, bisa ditambah di sini
-            'password' => 'hashed', // pakai hashing bawaan Laravel
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
         ];
+    }
+
+    public function getNameAttribute(): string
+    {
+        return $this->nama;
+    }
+
+    public function setNameAttribute(string $value): void
+    {
+        $this->attributes['nama'] = $value;
     }
 }

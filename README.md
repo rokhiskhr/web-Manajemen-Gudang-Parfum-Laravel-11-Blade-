@@ -57,3 +57,12 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Menjalankan di Laragon
+
+1. Jalankan Apache dan MySQL dari Laragon, lalu pastikan konfigurasi database lokal di `.env` mengarah ke database Laragon.
+2. Dari folder project, jalankan `npm install` jika dependency frontend belum terpasang.
+3. Jalankan `npm run dev` dan biarkan terminal tetap terbuka agar Vite menyediakan asset dan hot reload.
+4. Buka aplikasi melalui virtual host Laragon, biasanya `http://gudang-parfum.test`.
+
+Laragon melayani aplikasi Laravel melalui Apache; `npm run dev` hanya menjalankan Vite untuk asset frontend.
