@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // percayai proxy Vercel agar URL memakai HTTPS
+        $middleware->trustProxies(at: '*');
+
         // alias middleware kustom
         $middleware->alias([
             'role' => RoleMiddleware::class,
