@@ -159,4 +159,18 @@ Route::middleware(['auth', 'role:produksi'])->group(function () {
     Route::get('/produksi/riwayat', [ProduksiController::class, 'riwayat'])->name('produksi.riwayat');
 });
 
+Route::get('/cek-login-sementara', function () {
+    $u = \App\Models\User::where('username', 'abshadmin@gmail.com')->first();
+
+    return [
+        'database' => \Illuminate\Support\Facades\DB::connection()->getDatabaseName(),
+        'tabel' => (new \App\Models\User)->getTable(),
+        'jumlah_user' => \App\Models\User::count(),
+        'akun_ada' => (bool) $u,
+        'password_cocok' => $u
+            ? \Illuminate\Support\Facades\Hash::check('admin123', $u->getAuthPassword())
+            : null,
+    ];
+});
+
 require __DIR__ . '/auth.php';
